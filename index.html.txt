@@ -1,0 +1,149 @@
+\<!DOCTYPE html>
+<html>
+<head>
+    <title>StyleSense - AI Fashion Recommender</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1f1c2c, #928dab);
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+
+        h1 {
+            font-size: 40px;
+            margin-bottom: 5px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            margin: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        select, button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 15px;
+        }
+
+        button {
+            background: #ff4b2b;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff416c;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            min-height: 100px;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .loading {
+            font-style: italic;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+<h1>👗 StyleSense</h1>
+<p>Generative AI Powered Fashion Assistant</p>
+
+<div class="card">
+    <select id="gender">
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+    </select>
+
+    <select id="occasion">
+        <option value="College">College</option>
+        <option value="Party">Party</option>
+        <option value="Wedding">Wedding</option>
+        <option value="Office">Office</option>
+    </select>
+
+    <select id="season">
+        <option value="Summer">Summer</option>
+        <option value="Winter">Winter</option>
+    </select>
+
+    <button onclick="generateOutfit()">Generate AI Outfit</button>
+</div>
+
+<div class="result" id="output"></div>
+
+<script>
+function generateOutfit() {
+
+    let gender = document.getElementById("gender").value;
+    let occasion = document.getElementById("occasion").value;
+    let season = document.getElementById("season").value;
+    let outputDiv = document.getElementById("output");
+
+    outputDiv.innerHTML = "<p class='loading'>🤖 AI is analyzing your style preferences...</p>";
+
+    setTimeout(() => {
+
+        let outfit = `✨ AI Style Recommendation:\n\n`;
+
+        if (gender === "Male" && occasion === "College") {
+            outfit += "Slim-fit jeans + Oversized T-shirt + Sneakers.\nAdd sunglasses for a trendy look.";
+        }
+        else if (gender === "Male" && occasion === "Wedding") {
+            outfit += "Royal sherwani or tailored blazer suit.\nPair with leather formal shoes and a luxury watch.";
+        }
+        else if (gender === "Female" && occasion === "Party") {
+            outfit += "Elegant bodycon dress or Indo-western outfit.\nAdd heels and statement earrings.";
+        }
+        else if (gender === "Female" && occasion === "Office") {
+            outfit += "Formal blouse with high-waist trousers.\nMinimal jewelry and classy handbag.";
+        }
+        else {
+            outfit += "Smart casual outfit with balanced colors and modern footwear.";
+        }
+
+        if (season === "Summer") {
+            outfit += "\n\n☀ Summer Tip: Choose breathable fabrics like cotton or linen.";
+        } else {
+            outfit += "\n\n❄ Winter Tip: Layer with jackets or scarves for warmth and style.";
+        }
+
+        typeEffect(outfit, outputDiv);
+
+    }, 1500);
+}
+
+function typeEffect(text, element) {
+    element.innerHTML = "";
+    let i = 0;
+    let speed = 25;
+
+    function typing() {
+        if (i < text.length) {
+            element.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+
+    typing();
+}
+</script>
+
+</body>
+</html>
